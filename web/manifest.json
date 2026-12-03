@@ -1,6 +1,6 @@
 {
-    "name": "baeminclone",
-    "short_name": "baeminclone",
+    "name": "TheFoodStories",
+    "short_name": "TheFoodStories",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "599888325555",
+    "project_id": "thefoodstories-6bc7e",
+    "storage_bucket": "thefoodstories-6bc7e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599888325555:android:48eb96c443fc91f7bf79c6",
+        "android_client_info": {
+          "package_name": "com.thefoodstories.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfW6_9es0bpQgQgBadsQyMk7yNQ3pos4g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

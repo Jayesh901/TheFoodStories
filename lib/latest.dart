@@ -1,5 +1,23 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide CarouselController;
+
+class LatestItem {
+  final String title;
+  final String imagePath;
+  final String rating;
+  final String deliveryFee;
+  final String openTime;
+  final String? coupon;
+
+  const LatestItem({
+    required this.title,
+    required this.imagePath,
+    required this.rating,
+    required this.deliveryFee,
+    required this.openTime,
+    this.coupon,
+  });
+}
 
 class Latest extends StatefulWidget {
   const Latest({Key? key}) : super(key: key);
@@ -9,367 +27,81 @@ class Latest extends StatefulWidget {
 }
 
 class _LatestState extends State<Latest> {
+  final List<int> bannerItem = [1, 2, 3, 4, 5];
 
-  List<int> item = [1, 2, 3, 4, 5];
+  final List<LatestItem> _recentItems = const [
+    LatestItem(
+      title: 'Fusion Sweet & Sour Pork',
+      imagePath: 'asset/img/food1.jpeg',
+      rating: '5.0',
+      deliveryFee: '\$2.00',
+      openTime: 'Today at 4:00 PM',
+    ),
+    LatestItem(
+      title: 'Toreore Crispy Chicken',
+      imagePath: 'asset/img/food2.jpeg',
+      rating: '4.9',
+      deliveryFee: '\$3.00',
+      openTime: 'Today at 4:37 PM',
+      coupon: '\$2.00 OFF',
+    ),
+    LatestItem(
+      title: 'Gamdong Spicy Beef Stew',
+      imagePath: 'asset/img/food3.jpeg',
+      rating: '4.9',
+      deliveryFee: '\$0 ~ \$2.00',
+      openTime: 'Open Now',
+      coupon: '\$3.00 OFF',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-        child: Container(
-      width: 1000.0,
-      height: 650.0,
+    return Container(
       color: Colors.white,
+      padding: const EdgeInsets.symmetric(vertical: 20.0),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Section Header
           Padding(
-            padding: const EdgeInsets.only(top: 20.0,),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
+                const Row(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left:20.0),
-                      child: Text('최근에 주문했어요',
-                          style: TextStyle(
-                            fontSize: 22.0,
-                            fontWeight: FontWeight.bold,
-                          )),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
-                      child: Icon(Icons.back_hand),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(4.0),
-                      child: Icon(
-                        Icons.question_mark,
-                        size: 17,
+                    Text(
+                      'Recently Ordered',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left:30.0,),
-                      child: Row(
-                        children: [
-                          Text('주문내역 보기',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 17.0,
-                              )),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            size: 15.0,
-                          )
-                        ],
-                      ),
-                    ),
+                    SizedBox(width: 6),
+                    Icon(Icons.history, color: Color(0xFF2AC1BC), size: 22),
                   ],
                 ),
-              ],
-            ),
-          ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
                 InkWell(
-                  onTap: () {}, // 퓨전탕수육 주문 페이지로 이동
-                  child: Column(
+                  onTap: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Navigating to Order History')),
+                    );
+                  },
+                  child: const Row(
                     children: [
-                      Container(
-                        width: 250.0,
-                        height: 400.0,
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              top: 65.0,
-                              left: 20.0,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(15),
-                                child: Opacity(
-                                  opacity: 0.9,
-                                  child: Stack(
-                                    children: [
-                                      Image.asset(
-                                        'asset/img/food1.jpeg',
-                                        width: 210,
-                                        height: 200,
-                                        fit: BoxFit.fill,
-                                      ),
-                                      Positioned(
-                                        top: 60.0,
-                                        left: 40.0,
-                                        child: Column(
-                                          children: [
-                                            Text('오늘',
-                                                style: TextStyle(
-                                                  fontSize: 20.0,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
-                                                )),
-                                            Text(
-                                              '오후 04:00 오픈',
-                                              style: TextStyle(
-                                                fontSize: 20.0,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 270.0,
-                              left: 20.0,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text('퓨전탕수육 흥업점',
-                                          style: TextStyle(
-                                              fontSize: 20.0,
-                                              fontWeight: FontWeight.bold)),
-                                      Icon(
-                                        Icons.star,
-                                        color: Colors.yellow[700],
-                                      ),
-                                      Text('5.0',
-                                          style: TextStyle(
-                                            fontSize: 20.0,
-                                            fontWeight: FontWeight.bold,
-                                          )),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text('배달팁',
-                                          style: TextStyle(
-                                            fontSize: 18.0,
-                                            color: Colors.grey,
-                                          )),
-                                      Text('2,000원',
-                                          style: TextStyle(
-                                            fontSize: 18.0,
-                                          )),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                      Text(
+                        'Order History',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13.0,
+                          color: Colors.grey,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () { }, // 또래오래 주문 페이지로 이동
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 250.0,
-                        height: 400.0,
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              top: 65.0,
-                              left: 20.0,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(15),
-                                child: Opacity(
-                                  opacity: 0.9,
-                                  child: Stack(
-                                    children: [
-                                      Image.asset(
-                                        'asset/img/food2.jpeg',
-                                        width: 240,
-                                        height: 200,
-                                        fit: BoxFit.fill,
-                                      ),
-                                      Positioned(
-                                        top: 60.0,
-                                        left: 40.0,
-                                        child: Column(
-                                          children: [
-                                            Text('오늘',
-                                                style: TextStyle(
-                                                  fontSize: 20.0,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
-                                                )),
-                                            Text(
-                                              '오후 04:37 오픈',
-                                              style: TextStyle(
-                                                fontSize: 20.0,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 270.0,
-                              left: 20.0,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text('또래오래 원주흥업점',
-                                          style: TextStyle(
-                                              fontSize: 20.0,
-                                              fontWeight: FontWeight.bold)),
-                                      Icon(
-                                        Icons.star,
-                                        color: Colors.yellow[700],
-                                      ),
-                                      Text('4.9',
-                                          style: TextStyle(
-                                            fontSize: 20.0,
-                                            fontWeight: FontWeight.bold,
-                                          )),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text('배달팁',
-                                          style: TextStyle(
-                                            fontSize: 18.0,
-                                            color: Colors.grey,
-                                          )),
-                                      Text(
-                                        '3,000원',
-                                        style: TextStyle(
-                                          fontSize: 18.0,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top:8.0),
-                                    child: Container(
-                                      width:35.0,
-                                      height:25.0,
-                                      color: Colors.yellow[300],
-                                      child: Center(
-                                        child: Text('쿠폰',
-                                            style: TextStyle(
-                                                fontSize: 15.0,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.yellow[900])),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () {}, // 감동 낙곱새 주문페이지로 이동
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 300.0,
-                        height: 400.0,
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              top: 65.0,
-                              left: 20.0,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(15),
-                                child: Opacity(
-                                  opacity: 0.9,
-                                  child: Stack(
-                                    children: [
-                                      Image.asset(
-                                        'asset/img/food3.jpeg',
-                                        width: 230,
-                                        height: 200,
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 270.0,
-                              left: 20.0,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(right:80.0),
-                                        child: Text('감동 낙곱새',
-                                            style: TextStyle(
-                                                fontSize: 20.0,
-                                                fontWeight: FontWeight.bold)),
-                                      ),
-                                      Icon(
-                                        Icons.star,
-                                        color: Colors.yellow[700],
-                                      ),
-                                      Text('4.9',
-                                          style: TextStyle(
-                                            fontSize: 20.0,
-                                            fontWeight: FontWeight.bold,
-                                          )),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text('배달팁',
-                                          style: TextStyle(
-                                            fontSize: 18.0,
-                                            color: Colors.grey,
-                                          )),
-                                      Text(
-                                        '0~ 2,000원',
-                                        style: TextStyle(
-                                          fontSize: 18.0,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top:8.0),
-                                    child: Container(
-                                      width:35.0,
-                                      height:25.0,
-                                      color: Colors.yellow[300],
-                                      child: Center(
-                                        child: Text('쿠폰',
-                                            style: TextStyle(
-                                                fontSize: 15.0,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.yellow[900])),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        size: 13.0,
+                        color: Colors.grey,
                       ),
                     ],
                   ),
@@ -377,42 +109,195 @@ class _LatestState extends State<Latest> {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: CarouselSlider(
-              items: item.map((i) {
-                return Builder(
-                  builder: (BuildContext context) {
-                    return Container(
-                      child: Stack(
+          const SizedBox(height: 16.0),
+
+          // Horizontal Restaurant Cards
+          SizedBox(
+            height: 290.0,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12.0),
+              physics: const BouncingScrollPhysics(),
+              itemCount: _recentItems.length,
+              itemBuilder: (context, index) {
+                final item = _recentItems[index];
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                  child: InkWell(
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Selected ${item.title}')),
+                      );
+                    },
+                    borderRadius: BorderRadius.circular(16),
+                    child: Container(
+                      width: 210.0,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.grey.shade200),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.04),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          GestureDetector(
-                            onTap: () {}, // 화면 이동
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.asset(
-                                'asset/img/image${i}.png',
-                                fit: BoxFit.cover,
-                                width: MediaQuery.of(context).size.width,
+                          // Image with Status Badge
+                          Stack(
+                            children: [
+                              ClipRRect(
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                                child: Image.asset(
+                                  item.imagePath,
+                                  width: 210.0,
+                                  height: 150.0,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
+                              Container(
+                                width: 210.0,
+                                height: 150.0,
+                                decoration: BoxDecoration(
+                                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                                  gradient: LinearGradient(
+                                    colors: [Colors.black.withOpacity(0.5), Colors.transparent],
+                                    begin: Alignment.bottomCenter,
+                                    end: Alignment.topCenter,
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                bottom: 10,
+                                left: 10,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withOpacity(0.7),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    item.openTime,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          // Details
+                          Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        item.title,
+                                        style: const TextStyle(
+                                          fontSize: 15.0,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.star, color: Colors.amber, size: 16),
+                                        const SizedBox(width: 2),
+                                        Text(
+                                          item.rating,
+                                          style: const TextStyle(
+                                            fontSize: 13.0,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Row(
+                                  children: [
+                                    const Text(
+                                      'Delivery ',
+                                      style: TextStyle(fontSize: 12.0, color: Colors.grey),
+                                    ),
+                                    Text(
+                                      item.deliveryFee,
+                                      style: const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600),
+                                    ),
+                                  ],
+                                ),
+                                if (item.coupon != null) ...[
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: Colors.orange.shade50,
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(color: Colors.orange.shade200),
+                                    ),
+                                    child: Text(
+                                      item.coupon!,
+                                      style: TextStyle(
+                                        fontSize: 10.0,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.deepOrange.shade700,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
                           ),
                         ],
                       ),
-                    );
-                  },
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // Vertical Mini Carousel Slider Banner
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: CarouselSlider(
+              items: bannerItem.map((i) {
+                return ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    'asset/img/image$i.png',
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
                 );
               }).toList(),
               options: CarouselOptions(
                 viewportFraction: 1,
                 scrollDirection: Axis.vertical,
-                autoPlay: true, //자동재생 여부
-                height: 120.0,
+                autoPlay: true,
+                height: 100.0,
               ),
             ),
           ),
         ],
       ),
-    ));
+    );
   }
 }
+

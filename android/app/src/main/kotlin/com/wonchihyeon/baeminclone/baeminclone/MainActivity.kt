@@ -1,4 +1,4 @@
-package com.wonchihyeon.baeminclone.baeminclone
+package com.thefoodstories.app
 
 import io.flutter.embedding.android.FlutterActivity
 

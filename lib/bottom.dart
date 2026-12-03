@@ -5,195 +5,175 @@ class Bottom extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 15.0),
-      child: Material(
-          child: Column(
+    return Container(
+      color: Colors.white,
+      child: Column(
         children: [
-          GestureDetector(
-            onTap:() { },
+          // Banner Section
+          InkWell(
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('\$2.00 Coupon Collected!')),
+              );
+            },
             child: Stack(
               children: [
+                SizedBox(
+                  width: double.infinity,
+                  height: 110.0,
+                  child: Image.asset('asset/img/bottom1.jpeg', fit: BoxFit.cover),
+                ),
                 Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 100.0,
-                  child: Image.asset('asset/img/bottom1.jpeg', fit: BoxFit.fill),
+                  width: double.infinity,
+                  height: 110.0,
+                  color: Colors.black.withOpacity(0.35),
                 ),
                 Positioned(
-                  top: 15.0,
+                  top: 20.0,
                   left: 20.0,
-                  child: Column(
+                  child: const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('지금은 쿠폰 수확할 시간!',
-                          style: TextStyle(
-                            fontSize: 17.0,
-                            color: Colors.white,
-                          )),
+                      Text(
+                        'Time to harvest your coupons!',
+                        style: TextStyle(
+                          fontSize: 14.0,
+                          color: Colors.white70,
+                        ),
+                      ),
+                      SizedBox(height: 4),
                       Row(
                         children: [
-                          Text('2천원 쿠폰',
-                              style: TextStyle(
-                                color: Colors.yellow,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              )),
-                          Text('이 기다려요',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 25.0,
-                                fontWeight: FontWeight.bold,
-                              )),
+                          Text(
+                            '\$2.00 Coupon ',
+                            style: TextStyle(
+                              color: Colors.amber,
+                              fontSize: 22.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            'is waiting for you',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 22.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       )
                     ],
                   ),
                 ),
                 Positioned(
-                  top: 50,
-                  right: 50,
+                  top: 32,
+                  right: 20,
                   child: Container(
-                      width: 80,
-                      height: 50,
-                      color: Colors.orange[600],
-                      child: Center(
-                          child: Text('쿠폰',
-                              style: TextStyle(
-                                fontSize: 20.0,
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              )))),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.deepOrange,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      'COLLECT',
+                      style: TextStyle(
+                        fontSize: 14.0,
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
-          Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top:25.0, left:10,),
-                child: Row(
+
+          // Footer Links Section
+          Container(
+            color: const Color(0xFFF8F9FA),
+            padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    GestureDetector(
-                      onTap:() { },
-                      child: Text('사업자정보확인 |',
-                          style: TextStyle(
-                            fontSize: 12.0,
-                            color: Colors.grey[700],
-                          )),
-                    ),
-                    GestureDetector(
-                      onTap:() { },
-                      child: Padding(
-                        padding: const EdgeInsets.only(left:5.0),
-                        child: Text('이용약관 |',
-                            style: TextStyle(
-                              fontSize: 12.0,
-                              color: Colors.grey[700],
-                            )),
+                    _footerLink(context, 'Business Info'),
+                    const Text('|', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                    _footerLink(context, 'Terms of Service'),
+                    const Text('|', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                    _footerLink(context, 'Financial Terms'),
+                    const Text('|', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                    _footerLink(context, 'Privacy Policy', isBold: true),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _footerLink(context, 'Review Policy'),
+                    const Text('|', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                    _footerLink(context, 'Dispute Resolution'),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: const [
+                    Text(
+                      'TheFoodStories Inc.',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13.0,
+                        color: Colors.black87,
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () { },
-                      child: Padding(
-                        padding: const EdgeInsets.only(left:5.0),
-                        child: Text('전자금융거래이용약관 |',
-                            style: TextStyle(
-                              fontSize: 12.0,
-                              color: Colors.grey[700],
-                            )),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () { },
-                      child: Padding(
-                        padding: const EdgeInsets.only(left:5.0),
-                        child: Text('개인정보처리방침 |',
-                            style: TextStyle(
-                              fontSize: 12.0,
-                              color: Colors.black,
-                            )),
-                      ),
-                    ),
+                    SizedBox(width: 4),
+                    Icon(Icons.keyboard_arrow_down, size: 18, color: Colors.grey),
                   ],
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top:2.0, left:10.0),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap:() { },
-                      child: Text('리뷰운영정책 |',
-                          style: TextStyle(
-                            fontSize: 12.0,
-                            color: Colors.grey[700],
-                          )),
-                    ),
-                    GestureDetector(
-                      onTap:() { },
-                      child: Padding(
-                        padding: const EdgeInsets.only(left:5.0),
-                        child: Text('소비자분쟁해결기준 |',
-                            style: TextStyle(
-                              fontSize: 12.0,
-                              color: Colors.grey[700],
-                            )),
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 6),
+                Text(
+                  'TheFoodStories Inc. is an e-commerce platform intermediary and not a direct seller.',
+                  style: TextStyle(
+                    fontSize: 11.0,
+                    color: Colors.grey.shade600,
+                  ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top:20.0, left:10.0),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap:() { },
-                      child: Text('(주)우아한형제들',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14.0,
-                            color: Colors.grey[700],
-                          )),
-                    ),
-                    Icon(Icons.keyboard_arrow_down_sharp)
-                  ],
+                const SizedBox(height: 2),
+                Text(
+                  'TheFoodStories Inc. holds no direct liability for product transactions between buyers and merchants.',
+                  style: TextStyle(
+                    fontSize: 11.0,
+                    color: Colors.grey.shade600,
+                  ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top:2.0, left:10.0),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap:() { },
-                      child: Text('(주)우아한형제들은 통신판매중개자이며, 통신판매의 당사자가 아닙니다.',
-                          style: TextStyle(
-                            fontSize: 12.0,
-                            color: Colors.grey[700],
-                          )),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top:2.0, left:10.0, bottom:40,),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap:() { },
-                      child: Text('(주)우아한형제들은 상품, 거래정보 및 거래에 대하여 책임을 지지 않습니다.',
-                          style: TextStyle(
-                            fontSize: 12.0,
-                            color: Colors.grey[700],
-                          )),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+                const SizedBox(height: 30),
+              ],
+            ),
           )
         ],
-      )),
+      ),
+    );
+  }
+
+  Widget _footerLink(BuildContext context, String title, {bool isBold = false}) {
+    return InkWell(
+      onTap: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Opened $title')),
+        );
+      },
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 12.0,
+          color: isBold ? Colors.black : Colors.grey.shade700,
+          fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+        ),
+      ),
     );
   }
 }
+
